@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Letter for Namsii</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fdf0dc;--env:#3a9ea5;--env2:#2d7f86;--flap:#52b5bc;--paper:#fffdf8;--ink:#3a3a3a;--accent:#e07b2c;--hint:#a8672a}
+html,body{height:100%;margin:0}
+body{background:var(--bg);font-family:'Comic Sans MS','Chalkboard SE',Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hint{color:var(--hint);margin-top:40px;font-size:1.05rem;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.env{position:relative;width:min(80vw,320px);aspect-ratio:3/2;cursor:pointer;perspective:900px;animation:bob 3s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.back{position:absolute;inset:0;background:var(--env2);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.front{position:absolute;inset:0;border-radius:8px;z-index:3;background:
+linear-gradient(to top right,var(--env) 49.5%,transparent 50%) left/50% 100% no-repeat,
+linear-gradient(to top left,var(--env) 49.5%,transparent 50%) right/50% 100% no-repeat}
+.flap{position:absolute;top:0;left:0;width:100%;height:55%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:44%;width:64px;transform:translate(-50%,-50%);z-index:5;transition:opacity .3s}
+.env.open .seal{opacity:0}
+.sheet{position:absolute;left:8%;right:8%;top:6%;height:80%;background:var(--paper);border-radius:4px;z-index:2;transition:transform .8s ease .6s}
+.env.open .sheet{transform:translateY(-45%)}
+.overlay{position:fixed;inset:0;background:rgba(40,25,10,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .5s;z-index:10}
+.overlay.show{opacity:1;pointer-events:auto}
+.letter{position:relative;background:var(--paper);color:var(--ink);width:min(100%,520px);max-height:86vh;overflow-y:auto;border-radius:16px;border:4px solid var(--env);padding:20px 24px 24px;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateY(40px) scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.2);line-height:1.7;font-size:1.02rem}
+.overlay.show .letter{transform:none}
+.letter .pup{display:block;width:80px;margin:0 auto 4px}
+.letter h2{margin:0 0 12px;color:var(--accent);font-size:1.5rem;text-align:center}
+.letter p{margin:0 0 14px}
+.letter .sign{font-size:1.5rem;text-align:center;margin:8px 0 18px}
+.close{display:block;margin:0 auto;border:0;background:var(--accent);color:#fff;padding:10px 26px;border-radius:999px;font:inherit;cursor:pointer}
+.heart{position:fixed;bottom:-30px;font-size:1.5rem;pointer-events:none;animation:rise 4s linear forwards;z-index:11}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="pup" viewBox="0 0 100 100">
+<polygon points="14,40 18,8 44,22" fill="#f08a2c" stroke="#b45f12" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="86,40 82,8 56,22" fill="#f08a2c" stroke="#b45f12" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="21,30 22,17 34,24" fill="#ffb4bf"/><polygon points="79,30 78,17 66,24" fill="#ffb4bf"/>
+<ellipse cx="50" cy="55" rx="36" ry="32" fill="#f59a3c" stroke="#b45f12" stroke-width="3"/>
+<path d="M50 24v10M40 26l2 8M60 26l-2 8M15 52h8M16 62l7-2M85 52h-8M84 62l-7-2" stroke="#c96f1c" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="50" cy="68" rx="16" ry="12" fill="#fff3e3"/>
+<ellipse cx="37" cy="50" rx="5" ry="6" fill="#2b2b2b"/><ellipse cx="63" cy="50" rx="5" ry="6" fill="#2b2b2b"/>
+<circle cx="38.5" cy="48" r="1.6" fill="#fff"/><circle cx="64.5" cy="48" r="1.6" fill="#fff"/>
+<polygon points="45,61 55,61 50,67" fill="#ff7d94"/>
+<path d="M50 67v3M50 70q-5 5-10 1M50 70q5 5 10 1" fill="none" stroke="#6b3a14" stroke-width="2" stroke-linecap="round"/>
+<path d="M30 66l-18-4M30 71l-18 3M70 66l18-4M70 71l18 3" stroke="#6b3a14" stroke-width="1.8" stroke-linecap="round"/>
+</symbol></defs></svg>
+
+<div class="env" id="env" role="button" tabindex="0" aria-label="Tap to open the envelope">
+  <div class="back"></div>
+  <div class="sheet"></div>
+  <div class="front"></div>
+  <div class="flap"></div>
+  <svg class="seal"><use href="#pup"/></svg>
+</div>
+<div class="hint" id="hint">Tap the envelope 🐱</div>
+
+<div class="overlay" id="overlay">
+  <div class="letter" id="letter">
+    <svg class="pup" viewBox="0 0 100 100"><use href="#pup"/></svg>
+    <h2>My Namsi,</h2>
+    <p>I understand how agonizing it is to have such pain in your throat right now and if I could be there by your side and take care of you and make you feel comfy I would be. Eat and drink until you feel better. Don't push yourself to speak. If you can't make any sound I know you, even if you can't say it. Just want you to feel better, smile and laugh again without any pain.</p>
+    <p>I'm always praying for your heal and recovery Namsii. I pray that God lifts away all the pain that you are experiencing; protects you from other things that can cause damage; and strengthens you to overcome this. I don't want you to suffer like this again. You are worthy of rest, joy and wellness.</p>
+    <p>I believe that God will present us with difficulties throughout our journey and that as His family, we will face them together. Remember, you don't have to do things all by yourself. I'm by your side on the tough days. Everyone doesn't have to be physically strong all of the time. Simply go back to bed, take care of yourself and concentrate on improving.</p>
+    <p>I'll always be there Namsii. I'm going to continue to pray for you and hoping you'll feel better every day. Get well soon.</p>
+    <div class="sign">❤️ 🐱</div>
+    <button class="close" id="close">Close</button>
+  </div>
+</div>
+
+<script>
+var env=document.getElementById('env'),ov=document.getElementById('overlay'),hint=document.getElementById('hint');
+function hearts(){for(var i=0;i<14;i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.className='heart';h.textContent=['🐾','❤️','🐟'][i%3];h.style.left=(Math.random()*90+5)+'vw';document.body.appendChild(h);setTimeout(function(){h.remove()},4200)},i*120)})(i)}}
+function openEnv(){
+  if(!env.classList.contains('open')){env.classList.add('open');hint.textContent='Tap the envelope to read again 🐱';hearts();setTimeout(function(){ov.classList.add('show');document.getElementById('letter').scrollTop=0},1500)}
+  else{ov.classList.add('show')}
+}
+env.addEventListener('click',openEnv);
+env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+document.getElementById('close').addEventListener('click',function(){ov.classList.remove('show')});
+ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('show')});
+</script>
+</body>
+</html>
